@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <link rel="icon" type="image/png" href="{{ asset('images/logo_bsd.png') }}">
     <title>@yield('title', 'Bank Sampah Digital')</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -68,8 +68,10 @@
                 <a href="{{ route('dashboard') }}"
                    class="flex items-center gap-3 shrink-0">
 
-                    <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-2xl">
-                        ♻
+                    <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center overflow-hidden p-1">
+                        <img src="{{ asset('images/logo_bsd.png') }}"
+                            alt="Logo Bank Sampah Digital"
+                            class="w-full h-full object-contain">
                     </div>
 
                     <div>

@@ -2,83 +2,70 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\WasteType;
 use App\Models\Reward;
+use App\Models\WasteCategory;
+use App\Models\WasteType;
 use Illuminate\View\View;
 
 class LandingController extends Controller
 {
     public function index(): View
     {
-        /*
-        |--------------------------------------------------------------------------
-        | Data Jenis Sampah dari Database
-        |--------------------------------------------------------------------------
-        */
-
-        $wastes = WasteType::query()
+        // Kategori aktif yang memiliki setidaknya satu jenis sampah aktif.
+        $categories = WasteCategory::query()
             ->where('is_active', true)
+            ->withCount([
+                'wasteTypes' => fn ($query) => $query->where('is_active', true),
+            ])
+            ->orderBy('name')
+            ->get()
+            ->filter(fn ($category) => $category->waste_types_count > 0)
+            ->values()
+            ->map(fn ($category) => [
+                'id' => (int) $category->id,
+                'name' => $category->name,
+                'count' => (int) $category->waste_types_count,
+            ]);
+
+        // Jenis sampah mengikuti kategori dari relasi database, bukan nama hardcoded.
+        $wastes = WasteType::query()
+            ->with('category')
+            ->where('is_active', true)
+            ->whereHas('category', fn ($query) => $query->where('is_active', true))
             ->orderBy('id')
             ->get()
             ->map(function ($waste) {
-
-                $category = $this->getWasteCategory($waste->name);
+                $categoryName = $waste->category?->name ?? 'Lainnya';
+                $categoryKey = strtolower(trim($categoryName));
 
                 return [
                     'id' => $waste->id,
                     'name' => $waste->name,
-                    'category' => $category,
+                    'category_id' => (int) $waste->waste_category_id,
+                    'category' => $categoryName,
                     'points' => (float) $waste->points_per_kg,
                     'description' => $waste->description
                         ?: 'Jenis sampah yang diterima bank sampah.',
-                    'icon' => $this->getWasteIcon($category),
+                    'icon' => $this->getWasteIcon($categoryKey),
                 ];
-
             });
 
-        /*
-        |--------------------------------------------------------------------------
-        | Data Hadiah dari Database
-        |--------------------------------------------------------------------------
-        */
-
+        // Hadiah aktif yang dikelola petugas.
         $rewards = Reward::query()
             ->where('is_active', true)
             ->orderBy('points_required')
             ->get()
-            ->map(function ($reward) {
-
-                return [
-                    'id' => $reward->id,
-                    'name' => $reward->name,
-                    'points' => (int) $reward->points_required,
-                    'stock' => (int) $reward->stock,
-                    'icon' => $this->getRewardIcon($reward->name),
-                ];
-
-            });
-
-        /*
-        |--------------------------------------------------------------------------
-        | Statistik Katalog
-        |--------------------------------------------------------------------------
-        */
+            ->map(fn ($reward) => [
+                'id' => $reward->id,
+                'name' => $reward->name,
+                'points' => (int) $reward->points_required,
+                'stock' => (int) $reward->stock,
+                'icon' => $this->getRewardIcon($reward->name),
+            ]);
 
         $totalWasteTypes = $wastes->count();
-
-        $totalRewards = $rewards
-            ->where('stock', '>', 0)
-            ->count();
-
-        $minimumRewardPoints = $rewards
-            ->where('stock', '>', 0)
-            ->min('points');
-
-        /*
-        |--------------------------------------------------------------------------
-        | Lokasi Bank Sampah Digital
-        |--------------------------------------------------------------------------
-        */
+        $totalRewards = $rewards->where('stock', '>', 0)->count();
+        $minimumRewardPoints = $rewards->where('stock', '>', 0)->min('points');
 
         $bankLocation = [
             'name' => 'Bank Sampah Digital',
@@ -89,13 +76,8 @@ class LandingController extends Controller
             'logo' => asset('images/logo_bsd.png'),
         ];
 
-        /*
-        |--------------------------------------------------------------------------
-        | Kirim Data ke View
-        |--------------------------------------------------------------------------
-        */
-
         return view('landing', compact(
+            'categories',
             'wastes',
             'rewards',
             'totalWasteTypes',
@@ -105,125 +87,16 @@ class LandingController extends Controller
         ));
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | Pengelompokan Jenis Sampah
-    |--------------------------------------------------------------------------
-    */
-
-    private function getWasteCategory(string $name): string
-    {
-        $name = strtolower(trim($name));
-
-        $categories = [
-
-            'plastik' => [
-                'botol plastik pet',
-                'gelas plastik',
-                'plastik hdpe',
-                'plastik pp',
-                'kantong plastik/kresek',
-                'plastik kemasan sachet',
-                'ember plastik bekas',
-                'jerigen plastik',
-                'karung plastik',
-            ],
-
-            'kertas' => [
-                'kardus',
-                'kertas hvs',
-                'kertas koran',
-                'kertas buku',
-                'kertas campuran',
-                'karton/dupleks',
-            ],
-
-            'logam' => [
-                'kaleng aluminium',
-                'kaleng besi',
-                'besi tua',
-                'tembaga',
-                'kuningan',
-                'kabel bekas',
-            ],
-
-            'kaca' => [
-                'botol kaca',
-                'pecahan kaca',
-            ],
-
-            'lainnya' => [
-                'barang tekstil/pakaian bekas',
-                'ban bekas',
-            ],
-
-        ];
-
-        foreach ($categories as $category => $items) {
-
-            if (in_array($name, $items, true)) {
-
-                return $category;
-
-            }
-        }
-
-        /*
-        | Pengelompokan sederhana untuk jenis sampah
-        | baru yang ditambahkan Admin.
-        */
-
-        if (str_contains($name, 'plastik')) {
-            return 'plastik';
-        }
-
-        if (
-            str_contains($name, 'kertas') ||
-            str_contains($name, 'kardus') ||
-            str_contains($name, 'karton')
-        ) {
-            return 'kertas';
-        }
-
-        if (
-            str_contains($name, 'logam') ||
-            str_contains($name, 'besi') ||
-            str_contains($name, 'kaleng') ||
-            str_contains($name, 'aluminium') ||
-            str_contains($name, 'tembaga')
-        ) {
-            return 'logam';
-        }
-
-        if (str_contains($name, 'kaca')) {
-            return 'kaca';
-        }
-
-        return 'lainnya';
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Ikon Jenis Sampah
-    |--------------------------------------------------------------------------
-    */
-
     private function getWasteIcon(string $category): string
     {
         return match ($category) {
             'plastik' => '🧴',
             'kertas' => '📦',
-            'logam' => '🥫',
+            'logam' => '🪙',
             'kaca' => '🍾',
             default => '♻️',
         };
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Ikon Hadiah
-    |--------------------------------------------------------------------------
-    */
 
     private function getRewardIcon(string $name): string
     {
@@ -240,4 +113,3 @@ class LandingController extends Controller
         return '🎁';
     }
 }
-

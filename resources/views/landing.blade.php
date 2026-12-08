@@ -767,50 +767,18 @@
 
                     </button>
 
-                    <button type="button"
-                            class="filter-btn"
-                            aria-pressed="false"
-                            onclick="filterWaste('plastik', this)">
+                    @foreach ($categories as $category)
 
-                        Plastik ({{ $wastes->where('category', 'plastik')->count() }})
+                        <button type="button"
+                                class="filter-btn"
+                                aria-pressed="false"
+                                onclick="filterWaste('{{ $category['id'] }}', this)">
 
-                    </button>
+                            {{ $category['name'] }} ({{ $category['count'] }})
 
-                    <button type="button"
-                            class="filter-btn"
-                            aria-pressed="false"
-                            onclick="filterWaste('kertas', this)">
+                        </button>
 
-                        Kertas ({{ $wastes->where('category', 'kertas')->count() }})
-
-                    </button>
-
-                    <button type="button"
-                            class="filter-btn"
-                            aria-pressed="false"
-                            onclick="filterWaste('logam', this)">
-
-                        Logam ({{ $wastes->where('category', 'logam')->count() }})
-
-                    </button>
-
-                    <button type="button"
-                            class="filter-btn"
-                            aria-pressed="false"
-                            onclick="filterWaste('kaca', this)">
-
-                        Kaca ({{ $wastes->where('category', 'kaca')->count() }})
-
-                    </button>
-
-                    <button type="button"
-                            class="filter-btn"
-                            aria-pressed="false"
-                            onclick="filterWaste('lainnya', this)">
-
-                        Lainnya ({{ $wastes->where('category', 'lainnya')->count() }})
-
-                    </button>
+                    @endforeach
 
                 </div>
 
@@ -821,7 +789,7 @@
                     @forelse ($wastes as $waste)
 
                         <article class="waste-card"
-                                 data-category="{{ $waste['category'] }}">
+                                 data-category="{{ $waste['category_id'] }}">
 
                             <div class="waste-visual">
 
@@ -832,7 +800,7 @@
                             </div>
 
                             <span class="eyebrow">
-                                {{ ucfirst($waste['category']) }}
+                                {{ $waste['category'] }}
                             </span>
 
                             <h3>{{ $waste['name'] }}</h3>

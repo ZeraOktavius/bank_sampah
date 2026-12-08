@@ -3,112 +3,93 @@
 namespace App\Http\Controllers;
 
 use App\Models\WasteCategory;
+use App\Models\WasteType;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class WasteCategoryController extends Controller
 {
-    // Menampilkan daftar kategori
+    /** Menampilkan seluruh kategori sampah. */
     public function index()
     {
-        $categories = WasteCategory::withCount('wasteTypes')
+        $categories = WasteCategory::query()
+            ->withCount('wasteTypes')
             ->orderBy('name')
             ->paginate(10);
 
-        return view('waste-categories.index', compact('categories'));
+        $stats = [
+            'total' => WasteCategory::count(),
+            'active' => WasteCategory::where('is_active', true)->count(),
+            'inactive' => WasteCategory::where('is_active', false)->count(),
+            'wasteTypes' => WasteType::count(),
+        ];
+
+        return view('waste-categories.index', compact('categories', 'stats'));
     }
 
-    // Menampilkan form tambah kategori
+    /** Menampilkan formulir tambah kategori. */
     public function create()
     {
-        return view('waste-categories.create');
+        $wasteCategory = new WasteCategory();
+
+        return view('waste-categories.form', compact('wasteCategory'));
     }
 
-    // Menyimpan kategori baru
+    /** Menyimpan kategori baru. */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => [
-                'required',
-                'string',
-                'max:100',
-                'unique:waste_categories,name',
-            ],
-            'description' => [
-                'nullable',
-                'string',
-                'max:1000',
-            ],
-            'is_active' => [
-                'required',
-                'boolean',
-            ],
-        ]);
+        WasteCategory::create($this->validated($request));
 
-        WasteCategory::create($validated);
-
-        return redirect()
-            ->route('waste-categories.index')
+        return to_route('waste-categories.index')
             ->with('success', 'Kategori sampah berhasil ditambahkan.');
     }
 
-    // Menampilkan form edit kategori
+    /** Menampilkan formulir edit kategori. */
     public function edit(WasteCategory $wasteCategory)
     {
-        return view(
-            'waste-categories.edit',
-            compact('wasteCategory')
-        );
+        return view('waste-categories.form', compact('wasteCategory'));
     }
 
-    // Memperbarui kategori
-    public function update(
-        Request $request,
-        WasteCategory $wasteCategory
-    ) {
-        $validated = $request->validate([
-            'name' => [
-                'required',
-                'string',
-                'max:100',
-                Rule::unique('waste_categories', 'name')
-                    ->ignore($wasteCategory->id),
-            ],
-            'description' => [
-                'nullable',
-                'string',
-                'max:1000',
-            ],
-            'is_active' => [
-                'required',
-                'boolean',
-            ],
-        ]);
+    /** Memperbarui kategori. */
+    public function update(Request $request, WasteCategory $wasteCategory)
+    {
+        $wasteCategory->update($this->validated($request, $wasteCategory));
 
-        $wasteCategory->update($validated);
-
-        return redirect()
-            ->route('waste-categories.index')
+        return to_route('waste-categories.index')
             ->with('success', 'Kategori sampah berhasil diperbarui.');
     }
 
-    // Menghapus kategori
+    /** Menghapus kategori yang belum digunakan oleh jenis sampah. */
     public function destroy(WasteCategory $wasteCategory)
     {
         if ($wasteCategory->wasteTypes()->exists()) {
-
-            return redirect()
-                ->route('waste-categories.index')
-                ->with(
-                    'error',
-                    'Kategori tidak dapat dihapus karena masih memiliki jenis sampah.'
-                );
+            return to_route('waste-categories.index')
+                ->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh jenis sampah. Pindahkan jenis sampah ke kategori lain terlebih dahulu.');
         }
 
         $wasteCategory->delete();
 
-        return redirect()
-            ->route('waste-categories.index')
+        return to_route('waste-categories.index')
             ->with('success', 'Kategori sampah berhasil dihapus.');
+    }
+
+    /** Memvalidasi data kategori dan memastikan checkbox tersimpan sebagai boolean. */
+    private function validated(Request $request, ?WasteCategory $wasteCategory = null): array
+    {
+        $uniqueName = Rule::unique('waste_categories', 'name');
+
+        if ($wasteCategory?->exists) {
+            $uniqueName->ignore($wasteCategory->id);
+        }
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100', $uniqueName],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $validated['is_active'] = $request->boolean('is_active');
+
+        return $validated;
     }
 }

@@ -21,5 +21,18 @@ class UserController extends Controller
         if (empty($data['password'])) unset($data['password']); else $data['password']=Hash::make($data['password']);
         $member->update($data); return to_route('members.index')->with('success','Data nasabah berhasil diperbarui.');
     }
+    public function toggleStatus(User $member)
+{
+    abort_unless($member->role === 'nasabah', 404);
+
+    $member->update([
+        'is_active' => !$member->is_active
+    ]);
+
+    $status = $member->is_active ? 'diaktifkan' : 'dinonaktifkan';
+
+    return to_route('members.index')
+        ->with('success', "Akun nasabah berhasil $status.");
+}
     public function destroy(User $member) { abort_unless($member->role==='nasabah',404); if($member->deposits()->exists() || $member->redemptions()->exists()) return back()->withErrors(['delete'=>'Nasabah memiliki riwayat transaksi dan tidak dapat dihapus.']); $member->delete(); return back()->with('success','Nasabah berhasil dihapus.'); }
 }

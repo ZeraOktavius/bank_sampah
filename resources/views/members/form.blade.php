@@ -1,1 +1,68 @@
-@extends('layouts.app') @section('title',$member->exists?'Edit Nasabah':'Tambah Nasabah') @section('content')<div class="max-w-xl bg-white rounded-xl p-6"><h1 class="text-2xl font-bold mb-5">{{ $member->exists?'Edit':'Tambah' }} Nasabah</h1><form method="POST" action="{{ $member->exists?route('members.update',$member):route('members.store') }}" class="space-y-4">@csrf @if($member->exists)@method('PUT')@endif<label class="block">Nama Lengkap<input class="mt-1 w-full border rounded p-3" name="name" value="{{ old('name',$member->name) }}" required></label><label class="block">Email<input class="mt-1 w-full border rounded p-3" type="email" name="email" value="{{ old('email',$member->email) }}" required></label><label class="block">Nomor Telepon<input class="mt-1 w-full border rounded p-3" name="phone" value="{{ old('phone',$member->phone) }}"></label><label class="block">Alamat<textarea class="mt-1 w-full border rounded p-3" name="address">{{ old('address',$member->address) }}</textarea></label><label class="block">{{ $member->exists?'Password Baru (kosongkan jika tidak diubah)':'Password (minimal 8 karakter)' }}<input class="mt-1 w-full border rounded p-3" type="password" name="password" {{ $member->exists?'':'required' }}></label><button class="bg-emerald-700 text-white px-5 py-2 rounded">Simpan</button> <a href="{{ route('members.index') }}">Batal</a></form></div>@endsection
+@extends('layouts.app')
+@section('title', $member->exists ? 'Edit Nasabah' : 'Tambah Nasabah')
+@section('content')
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Manajemen anggota</p>
+        <h1 class="page-title">{{ $member->exists ? 'Perbarui data nasabah' : 'Tambah nasabah baru' }}</h1>
+        <p class="page-description">{{ $member->exists ? 'Perbarui informasi profil nasabah. Kosongkan password jika tidak ingin mengubahnya.' : 'Buat akun nasabah agar dapat mengakses dashboard dan mengumpulkan poin.' }}</p>
+    </div>
+    <div class="page-actions"><a href="{{ route('members.index') }}" class="btn btn-secondary">← Kembali</a></div>
+</div>
+
+<section class="surface form-card">
+    <div class="form-intro">
+        <span class="form-intro-icon" aria-hidden="true">♙</span>
+        <span><h2>Informasi nasabah</h2><p>Kolom bertanda * wajib diisi.</p></span>
+    </div>
+    <form method="POST" action="{{ $member->exists ? route('members.update', $member) : route('members.store') }}">
+        @csrf
+        @if($member->exists) @method('PUT') @endif
+        <div class="form-body">
+            <div class="form-grid">
+                <div class="field field-full">
+                    <label for="name">Nama lengkap <span>*</span></label>
+                    <input class="control" id="name" name="name" value="{{ old('name', $member->name) }}" placeholder="Masukkan nama lengkap" maxlength="255" autocomplete="name" required>
+                    @error('name')<small class="field-hint field-error">{{ $message }}</small>@enderror
+                </div>
+
+                <div class="field">
+                    <label for="email">Alamat email <span>*</span></label>
+                    <input class="control" id="email" type="email" name="email" value="{{ old('email', $member->email) }}" placeholder="nama@email.com" autocomplete="email" required>
+                    @error('email')<small class="field-hint field-error">{{ $message }}</small>@enderror
+                </div>
+
+                <div class="field">
+                    <label for="phone">Nomor telepon</label>
+                    <input class="control" id="phone" name="phone" value="{{ old('phone', $member->phone) }}" placeholder="08xxxxxxxxxx" maxlength="20" autocomplete="tel">
+                    @error('phone')<small class="field-hint field-error">{{ $message }}</small>@enderror
+                </div>
+
+                <div class="field field-full">
+                    <label for="address">Alamat / Lokasi nasabah</label>
+                    <textarea class="control control-textarea" id="address" name="address" rows="4" autocomplete="street-address" placeholder="Contoh: Jl. Kalimantan No. 10, RT 02/RW 03, Kelurahan Sumbersari, Kecamatan Sumbersari, Kabupaten Jember">{{ old('address', $member->address) }}</textarea>
+                    <small class="field-hint">Isi alamat tempat tinggal secara jelas, mulai dari nama jalan, RT/RW, kelurahan, kecamatan, hingga kota/kabupaten. Alamat ini akan tampil pada daftar nasabah dan dapat dibuka melalui Google Maps.</small>
+                    @error('address')<small class="field-hint field-error">{{ $message }}</small>@enderror
+                </div>
+
+                <div class="field field-full">
+                    <label for="password">{{ $member->exists ? 'Password baru' : 'Password awal' }} @unless($member->exists)<span>*</span>@endunless</label>
+                    <input class="control" id="password" type="password" name="password" autocomplete="new-password" placeholder="Minimal 8 karakter" {{ $member->exists ? '' : 'required' }}>
+                    <small class="field-hint">{{ $member->exists ? 'Kosongkan jika password tidak ingin diubah.' : 'Berikan password awal kepada nasabah secara aman.' }}</small>
+                    @error('password')<small class="field-hint field-error">{{ $message }}</small>@enderror
+                </div>
+            </div>
+
+            <div class="notice" style="margin-top:20px">
+                <span class="notice-icon">🛡</span>
+                <span>Role akun dan saldo poin dikelola oleh sistem. Form ini tidak mengubah hak akses maupun saldo nasabah.</span>
+            </div>
+
+            <div class="form-footer">
+                <a href="{{ route('members.index') }}" class="btn btn-secondary">Batal</a>
+                <button type="submit" class="btn btn-primary">{{ $member->exists ? 'Simpan perubahan' : 'Buat akun nasabah' }} →</button>
+            </div>
+        </div>
+    </form>
+</section>
+@endsection

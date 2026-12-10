@@ -1,225 +1,144 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>@yield('title', 'Bank Sampah Digital')</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <style>
-        .nav-link {
-            transition: all 0.25s ease;
-        }
-
-        .nav-link:hover {
-            background-color: rgba(255, 255, 255, 0.15);
-            color: white;
-        }
-
-        .nav-active {
-            background-color: white;
-            color: #047857 !important;
-            font-weight: 700;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-        }
-
-        .nav-active:hover {
-            background-color: #ecfdf5;
-        }
-    /* Mencegah teks diblok dan diseleksi */
-    body {
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
-    }
-
-    /* Tetap izinkan input dan textarea dipilih */
-    input,
-    textarea,
-    select,
-    [contenteditable="true"] {
-        -webkit-user-select: text;
-        user-select: text;
-    }
-
-    /* Mencegah gambar di-drag */
-    img {
-        -webkit-user-drag: none;
-        user-drag: none;
-        pointer-events: auto;
-    }
-    </style>
+    <meta name="theme-color" content="#0d5132">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo_bsd.png') }}">
+    <title>@yield('title', 'Bank Sampah Digital') · BSD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ asset('css/app-premium.css') }}">
+    <script defer src="{{ asset('js/app-premium.js') }}"></script>
+    @stack('styles')
 </head>
+<body>
+@if(auth()->check())
+    @php($isAdmin = auth()->user()->isAdmin())
+    <div class="app-shell">
+        <div class="sidebar-backdrop" data-sidebar-backdrop></div>
+        <aside class="app-sidebar" id="appSidebar" aria-label="Navigasi utama">
+            <a href="{{ route('dashboard') }}" class="brand-lockup">
+                <span class="brand-logo"><img src="{{ asset('images/logo_bsd.png') }}" alt="Logo Bank Sampah Digital"></span>
+                <span>
+                    <span class="brand-name">Bank Sampah Digital</span>
+                    <span class="brand-caption">Kelola · Pilah · Bertumbuh</span>
+                </span>
+            </a>
 
-<body class="bg-slate-100 text-slate-800">
+            <span class="role-chip">{{ $isAdmin ? 'Panel Petugas' : 'Area Nasabah' }}</span>
 
-    {{-- NAVBAR --}}
-    <nav class="bg-emerald-800 text-white shadow-lg">
+            <nav class="side-nav" aria-label="Menu aplikasi">
+                <div class="nav-section">
+                    <p class="nav-label">Workspace</p>
+                    <a href="{{ route('dashboard') }}" class="side-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                        <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Dashboard</span><span class="side-arrow">›</span>
+                    </a>
+                </div>
 
-        <div class="max-w-7xl mx-auto px-5">
-
-            <div class="min-h-[76px] flex flex-wrap items-center justify-between gap-4 py-3">
-
-                {{-- IDENTITAS APLIKASI --}}
-                <a href="{{ route('dashboard') }}"
-                   class="flex items-center gap-3 shrink-0">
-
-                    <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-2xl">
-                        ♻
+                @if($isAdmin)
+                    <div class="nav-section">
+                        <p class="nav-label">Operasional</p>
+                        <a href="{{ route('deposits.index') }}" class="side-link {{ request()->routeIs('deposits.*') ? 'active' : '' }}">
+                            <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4.8 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5"/><path d="M19.2 15a7.5 7.5 0 0 1-12.6 2L4 12"/></svg></span><span>Setoran Sampah</span>
+                        </a>
+                        <a href="{{ route('members.index') }}" class="side-link {{ request()->routeIs('members.*') ? 'active' : '' }}">
+                            <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Data Nasabah</span>
+                        </a>
                     </div>
+                    <div class="nav-section">
+                        <p class="nav-label">Master Data</p>
+                        <a href="{{ route('waste-categories.index') }}" class="side-link {{ request()->routeIs('waste-categories.*') ? 'active' : '' }}">
+                            <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><span>Kategori Sampah</span>
+                        </a>
+                        <a href="{{ route('waste-types.index') }}" class="side-link {{ request()->routeIs('waste-types.*') ? 'active' : '' }}">
+                            <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22V11"/><path d="M12 11C7 11 5 8 5 5c4 0 7 2 7 6Z"/><path d="M12 15c0-4 2-7 7-7 0 4-2 7-7 7Z"/></svg></span><span>Jenis Sampah</span>
+                        </a>
+                        <a href="{{ route('rewards.index') }}" class="side-link {{ request()->routeIs('rewards.*') ? 'active' : '' }}">
+                            <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 14.7 9.3 21.2 12l-6.5 2.7L12 21.2l-2.7-6.5L2.8 12l6.5-2.7L12 2.8Z"/></svg></span><span>Katalog Hadiah</span>
+                        </a>
+                    </div>
+                @endif
 
+                <div class="nav-section">
+                    <p class="nav-label">Aktivitas</p>
+                    <a href="{{ route('redemptions.index') }}" class="side-link {{ request()->routeIs('redemptions.*') ? 'active' : '' }}">
+                        <span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h15l-3-3M20 17H5l3 3"/></svg></span><span>{{ $isAdmin ? 'Transaksi Penukaran' : 'Riwayat Penukaran' }}</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-spacer"></div>
+            <div class="sidebar-note">
+                <strong>♻ Satu langkah, dampak nyata.</strong>
+                <p>Setiap sampah terpilah membantu membangun lingkungan yang lebih bersih.</p>
+            </div>
+            <div class="sidebar-user">
+                <span class="avatar">{{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                <span class="sidebar-user-info">
+                    <strong>{{ auth()->user()->name }}</strong>
+                    <span>{{ $isAdmin ? 'Petugas Bank Sampah' : 'Nasabah Terdaftar' }}</span>
+                </span>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="logout-button" type="submit" title="Keluar" aria-label="Keluar">↗</button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-button" data-sidebar-toggle aria-label="Buka menu">☰</button>
                     <div>
-                        <h1 class="font-bold text-lg tracking-wide">
-                            Bank Sampah Digital
-                        </h1>
-
-                        <p class="text-xs text-emerald-200">
-                            Pengelolaan Sampah Terintegrasi
-                        </p>
+                        <div class="breadcrumb">Bank Sampah Digital <span aria-hidden="true">/</span> <strong>@yield('title', 'Dashboard')</strong></div>
                     </div>
-
-                </a>
-
-
-                @auth
-
-                    {{-- NAVIGASI FITUR --}}
-                    <div class="flex flex-wrap items-center gap-1.5">
-
-                        <span class="hidden xl:block text-[10px] font-bold uppercase tracking-widest text-emerald-300 mr-2">
-                            Menu Utama
+                </div>
+                <div class="topbar-right">
+                    <span class="topbar-date" data-live-date></span>
+                    <div class="topbar-profile">
+                        <span class="avatar">{{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                        <span class="profile-copy">
+                            <strong>{{ auth()->user()->name }}</strong>
+                            <span>{{ $isAdmin ? 'Administrator' : 'Nasabah' }}</span>
                         </span>
-
-                        {{-- DASHBOARD --}}
-                        <a href="{{ route('dashboard') }}"
-                           class="nav-link rounded-lg px-3 py-2 text-sm
-                           {{ request()->routeIs('dashboard') ? 'nav-active' : 'text-emerald-50' }}">
-                            Dashboard
-                        </a>
-
-
-                        {{-- MENU KHUSUS ADMIN --}}
-                        @if(auth()->user()->isAdmin())
-
-                            <a href="{{ route('members.index') }}"
-                               class="nav-link rounded-lg px-3 py-2 text-sm
-                               {{ request()->routeIs('members.*') ? 'nav-active' : 'text-emerald-50' }}">
-                                Nasabah
-                            </a>
-
-                            <a href="{{ route('deposits.index') }}"
-                               class="nav-link rounded-lg px-3 py-2 text-sm
-                               {{ request()->routeIs('deposits.*') ? 'nav-active' : 'text-emerald-50' }}">
-                                Setoran
-                            </a>
-
-                            <a href="{{ route('waste-types.index') }}"
-                               class="nav-link rounded-lg px-3 py-2 text-sm
-                               {{ request()->routeIs('waste-types.*') ? 'nav-active' : 'text-emerald-50' }}">
-                                Jenis Sampah
-                            </a>
-
-                            <a href="{{ route('rewards.index') }}"
-                               class="nav-link rounded-lg px-3 py-2 text-sm
-                               {{ request()->routeIs('rewards.*') ? 'nav-active' : 'text-emerald-50' }}">
-                                Hadiah
-                            </a>
-
-                        @endif
-
-
-                        {{-- PENUKARAN --}}
-                        <a href="{{ route('redemptions.index') }}"
-                           class="nav-link rounded-lg px-3 py-2 text-sm
-                           {{ request()->routeIs('redemptions.*') ? 'nav-active' : 'text-emerald-50' }}">
-                            Penukaran
-                        </a>
-
                     </div>
+                </div>
+            </header>
 
-
-                    {{-- PEMISAH AUTHENTICATION --}}
-                    <div class="flex items-center gap-3 border-l border-emerald-600 pl-4">
-
-                        <div class="hidden sm:block text-right">
-
-                            <p class="text-[10px] uppercase tracking-widest text-emerald-300">
-                                Login sebagai
-                            </p>
-
-                            <p class="text-sm font-semibold text-white">
-                                {{ auth()->user()->name }}
-                            </p>
-
-                        </div>
-
-                        {{-- AVATAR --}}
-                        <div class="w-10 h-10 rounded-full bg-emerald-600 border border-emerald-400 flex items-center justify-center font-bold text-white">
-                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                        </div>
-
-                        {{-- LOGOUT --}}
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-
-                            <button type="submit"
-                                class="rounded-lg bg-red-500 hover:bg-red-600 px-3 py-2 text-sm font-semibold text-white transition duration-200">
-                                Keluar
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                @endauth
-
-            </div>
-
+            <main class="page-content">
+                @if(session('success'))
+                    <div class="flash flash-success" role="status"><span>✓</span><div>{{ session('success') }}</div></div>
+                @endif
+                @if(session('error'))
+                    <div class="flash flash-error" role="alert"><span>!</span><div>{{ session('error') }}</div></div>
+                @endif
+                @if($errors->any())
+                    <div class="flash flash-error" role="alert"><span>!</span><div><strong>Periksa kembali data yang dimasukkan.</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>
+                @endif
+                @yield('content')
+            </main>
+            <footer class="app-footer">© {{ date('Y') }} <strong>Bank Sampah Digital</strong> · Kelola sampah, tumbuhkan manfaat.</footer>
         </div>
-
-    </nav>
-
-
-    {{-- KONTEN HALAMAN --}}
-    <main class="max-w-7xl mx-auto p-4 md:p-6">
-
-        {{-- NOTIFIKASI SUKSES --}}
-        @if(session('success'))
-
-            <div class="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 p-4 shadow-sm">
-                ✓ {{ session('success') }}
-            </div>
-
-        @endif
-
-
-        {{-- NOTIFIKASI ERROR --}}
-        @if($errors->any())
-
-            <div class="mb-5 rounded-xl border border-red-200 bg-red-50 text-red-700 p-4 shadow-sm">
-
-                <ul class="list-disc pl-5">
-
-                    @foreach($errors->all() as $error)
-
-                        <li>{{ $error }}</li>
-
-                    @endforeach
-
-                </ul>
-
-            </div>
-
-        @endif
-
-
-        @yield('content')
-
-    </main>
-
+    </div>
+@else
+    <div class="auth-shell">
+        <header class="guest-header">
+            <a href="{{ route('landing') }}" class="guest-brand">
+                <span class="brand-logo"><img src="{{ asset('images/logo_bsd.png') }}" alt="Logo BSD"></span>
+                <span><strong>Bank Sampah Digital</strong><span>Ubah sampah jadi manfaat</span></span>
+            </a>
+            <a href="{{ route('landing') }}" class="guest-home">← Kembali ke beranda</a>
+        </header>
+        <main class="guest-main">
+            @if($errors->any())
+                <div class="flash flash-error" role="alert"><span>!</span><div><strong>Login belum berhasil.</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>
+            @endif
+            @yield('content')
+        </main>
+        <footer class="guest-footer">© {{ date('Y') }} Bank Sampah Digital · Bersama menjaga bumi.</footer>
+    </div>
+@endif
+@stack('scripts')
 </body>
 </html>

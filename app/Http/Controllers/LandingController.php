@@ -67,14 +67,9 @@ class LandingController extends Controller
         $totalRewards = $rewards->where('stock', '>', 0)->count();
         $minimumRewardPoints = $rewards->where('stock', '>', 0)->min('points');
 
-        $bankLocation = [
-            'name' => 'Bank Sampah Digital',
-            'latitude' => -8.158705,
-            'longitude' => 113.712497,
-            'address' => 'Jl. Kalimantan IV No.Blok B, Krajan Timur, Sumbersari, Kec. Sumbersari, Kabupaten Jember, Jawa Timur 68121',
-            'hours' => 'Setiap Hari, 24 Jam',
-            'logo' => asset('images/logo_bsd.png'),
-        ];
+        // Lokasi diambil dari satu konfigurasi bersama dengan dashboard nasabah.
+        $bankLocation = config('bank.location');
+        $bankLocation['logo'] = asset('images/logo_bsd.png');
 
         return view('landing', compact(
             'categories',

@@ -47,7 +47,10 @@
 
                 <div class="field field-full">
                     <label for="password">{{ $member->exists ? 'Password baru' : 'Password awal' }} @unless($member->exists)<span>*</span>@endunless</label>
-                    <input class="control" id="password" type="password" name="password" autocomplete="new-password" placeholder="Minimal 8 karakter" {{ $member->exists ? '' : 'required' }}>
+                    <span class="password-field admin-password-field">
+                        <input class="control" id="password" type="password" name="password" autocomplete="new-password" placeholder="Minimal 8 karakter" data-password-input {{ $member->exists ? '' : 'required' }}>
+                        <button type="button" class="password-toggle" data-password-toggle aria-label="Tampilkan password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                    </span>
                     <small class="field-hint">{{ $member->exists ? 'Kosongkan jika password tidak ingin diubah.' : 'Berikan password awal kepada nasabah secara aman.' }}</small>
                     @error('password')<small class="field-hint field-error">{{ $message }}</small>@enderror
                 </div>

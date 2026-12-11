@@ -8,6 +8,11 @@
     <article class="stat-card stat-red"><div class="stat-top"><span class="stat-label">Hadiah nonaktif</span><span class="stat-icon">◌</span></div><div class="stat-value">{{ number_format($inactiveRewards,0,',','.') }}</div><div class="stat-foot">Tidak ditampilkan di katalog</div></article>
     <article class="stat-card stat-blue"><div class="stat-top"><span class="stat-label">Total stok</span><span class="stat-icon">▣</span></div><div class="stat-value">{{ number_format($totalStock,0,',','.') }}</div><div class="stat-foot">Akumulasi stok seluruh hadiah</div></article>
 </div>
+<div class="system-reward-notice">
+    <span class="system-reward-lock">♾</span>
+    <div><strong>Saldo E-Wallet · Hadiah bawaan sistem</strong><span>Selalu tersedia, tanpa batas stok, dan tidak dapat diedit atau dihapus. Nasabah memilih GoPay, DANA, OVO, atau ShopeePay melalui formulir penukaran.</span></div>
+    <span class="badge badge-success">Permanen</span>
+</div>
 <section class="surface"><div class="toolbar"><div><h2 class="surface-title">Daftar hadiah</h2><p class="surface-subtitle">Informasi hadiah, poin yang dibutuhkan, dan stok saat ini.</p></div><div class="toolbar-right"><label class="search-field"><input type="search" data-table-search="rewardsTable" placeholder="Cari nama hadiah..." aria-label="Cari hadiah"></label></div></div>
 <div class="table-wrap"><table class="data-table" id="rewardsTable"><thead><tr><th>Hadiah</th><th>Poin dibutuhkan</th><th>Stok</th><th>Status</th><th style="text-align:right">Aksi</th></tr></thead><tbody>
 @forelse($rewards as $reward)

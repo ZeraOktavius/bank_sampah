@@ -52,10 +52,34 @@
             <div><p class="eyebrow">Akses cepat</p><h2 class="surface-title" style="font-size:18px">Apa yang ingin kamu kelola?</h2></div>
         </div>
         <div class="quick-grid">
-            <a href="{{ route('deposits.create') }}" class="quick-action"><span class="quick-action-icon" aria-hidden="true"><svg class="dashboard-icon-svg" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4.8 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5"/><path d="M19.2 15a7.5 7.5 0 0 1-12.6 2L4 12"/></svg></span><span><strong>Catat setoran</strong><span>Input sampah nasabah</span></span></a>
-            <a href="{{ route('members.index') }}" class="quick-action"><span class="quick-action-icon" aria-hidden="true"><svg class="dashboard-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><strong>Data nasabah</strong><span>Kelola akun anggota</span></span></a>
-            <a href="{{ route('waste-categories.index') }}" class="quick-action"><span class="quick-action-icon" aria-hidden="true"><svg class="dashboard-icon-svg" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><span><strong>Kategori sampah</strong><span>Atur kelompok sampah</span></span></a>
-            <a href="{{ route('rewards.index') }}" class="quick-action"><span class="quick-action-icon" aria-hidden="true"><svg class="dashboard-icon-svg" viewBox="0 0 24 24"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 2.3-3.5C10.8 5.1 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0-2.3-3.5C13.2 5.1 12 7 12 7Z"/></svg></span><span><strong>Katalog hadiah</strong><span>Atur poin dan stok</span></span></a>
+            <a href="{{ route('deposits.create') }}" class="quick-action">
+                <div class="quick-action-icon quick-icon-green" aria-hidden="true">
+                    <svg class="dashboard-icon-svg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><path d="M19 5v4h-4"/><path d="M5 19v-4h4"/></svg>
+                </div>
+                <div class="quick-action-copy"><strong>Catat setoran</strong><small>Input sampah nasabah</small></div>
+                <div class="quick-action-arrow" aria-hidden="true">→</div>
+            </a>
+            <a href="{{ route('members.index') }}" class="quick-action">
+                <div class="quick-action-icon quick-icon-blue" aria-hidden="true">
+                    <svg class="dashboard-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="quick-action-copy"><strong>Data nasabah</strong><small>{{ ($pendingMemberCount ?? 0) > 0 ? number_format($pendingMemberCount, 0, ",", ".") . ' pendaftaran menunggu persetujuan' : 'Kelola akun anggota' }}</small></div>
+                <div class="quick-action-arrow" aria-hidden="true">→</div>
+            </a>
+            <a href="{{ route('waste-categories.index') }}" class="quick-action">
+                <div class="quick-action-icon quick-icon-amber" aria-hidden="true">
+                    <svg class="dashboard-icon-svg" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+                </div>
+                <div class="quick-action-copy"><strong>Kategori sampah</strong><small>Atur kelompok sampah</small></div>
+                <div class="quick-action-arrow" aria-hidden="true">→</div>
+            </a>
+            <a href="{{ route('rewards.index') }}" class="quick-action">
+                <div class="quick-action-icon quick-icon-rose" aria-hidden="true">
+                    <svg class="dashboard-icon-svg" viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 2.3-3.5C10.8 5.1 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0-2.3-3.5C13.2 5.1 12 7 12 7Z"/></svg>
+                </div>
+                <div class="quick-action-copy"><strong>Katalog hadiah</strong><small>Atur poin dan stok hadiah</small></div>
+                <div class="quick-action-arrow" aria-hidden="true">→</div>
+            </a>
         </div>
     </div>
 

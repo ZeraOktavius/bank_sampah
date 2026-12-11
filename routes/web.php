@@ -6,6 +6,7 @@ use App\Http\Controllers\DepositController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\RedemptionController;
+use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\RewardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WasteCategoryController;
@@ -16,6 +17,8 @@ Route::get('/', [LandingController::class, 'index'])->name('landing');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::get('/daftar', [RegistrationController::class, 'create'])->name('register');
+    Route::post('/daftar', [RegistrationController::class, 'store'])->middleware('throttle:5,1')->name('register.store');
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:5,1')
         ->name('login.store');
@@ -40,6 +43,9 @@ Route::middleware(['auth', 'active'])->group(function () {
 
         Route::patch('/nasabah/{member}/status', [UserController::class, 'toggleStatus'])
             ->name('members.toggle-status');
+
+        Route::patch('/nasabah/{member}/registration-status', [UserController::class, 'reviewRegistration'])
+            ->name('members.review-registration');
 
         Route::resource('kategori-sampah', WasteCategoryController::class)
             ->except(['show'])

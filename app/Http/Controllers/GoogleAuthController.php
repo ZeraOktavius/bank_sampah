@@ -56,12 +56,24 @@ class GoogleAuthController extends Controller
                     ]);
             }
 
-            // Tolak akun nonaktif
+            // Akun yang mendaftar online harus menunggu persetujuan admin.
+            if ($user->registration_status === 'pending') {
+                return redirect()->route('login')->withErrors([
+                    'email' => 'Pendaftaran akunmu masih menunggu persetujuan admin.',
+                ]);
+            }
+
+            if ($user->registration_status === 'rejected') {
+                return redirect()->route('login')->withErrors([
+                    'email' => 'Pendaftaran akunmu belum disetujui. Silakan hubungi admin.',
+                ]);
+            }
+
+            // Tolak akun nonaktif.
             if (!$user->is_active) {
-                return redirect()->route('login')
-                    ->withErrors([
-                        'email' => 'Akun Anda sedang dinonaktifkan.'
-                    ]);
+                return redirect()->route('login')->withErrors([
+                    'email' => 'Akun Anda sedang dinonaktifkan.',
+                ]);
             }
 
             // Login pengguna

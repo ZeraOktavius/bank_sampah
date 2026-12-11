@@ -18,7 +18,8 @@ class User extends Authenticatable
     'phone',
     'address',
     'points_balance',
-    'is_active'
+    'is_active',
+    'registration_status'
     ];
     protected $hidden = ['password', 'remember_token'];
 

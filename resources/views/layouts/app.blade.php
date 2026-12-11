@@ -96,12 +96,12 @@
                 </div>
                 <div class="topbar-right">
                     <span class="topbar-date" data-live-date></span>
-                    <div class="topbar-profile">
-                        <span class="avatar">{{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
-                        <span class="profile-copy">
+                    <div class="topbar-profile" aria-label="Akun yang sedang masuk">
+                        <span class="avatar profile-avatar">{{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                        <div class="profile-copy">
                             <strong>{{ auth()->user()->name }}</strong>
-                            <span>{{ $isAdmin ? 'Administrator' : 'Nasabah' }}</span>
-                        </span>
+                            <span class="profile-role"><i aria-hidden="true"></i>{{ $isAdmin ? 'Administrator' : 'Nasabah' }}</span>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -131,8 +131,11 @@
             <a href="{{ route('landing') }}" class="guest-home">← Kembali ke beranda</a>
         </header>
         <main class="guest-main">
+            @if(session('success'))
+                <div class="flash flash-success" role="status"><span>✓</span><div>{{ session('success') }}</div></div>
+            @endif
             @if($errors->any())
-                <div class="flash flash-error" role="alert"><span>!</span><div><strong>Login belum berhasil.</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>
+                <div class="flash flash-error" role="alert"><span>!</span><div><strong>Periksa kembali data yang dimasukkan.</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>
             @endif
             @yield('content')
         </main>

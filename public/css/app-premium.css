@@ -32,3 +32,313 @@
 
 .side-icon svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .brand-logo{padding:2px}
+
+
+/* Dashboard final polish: readable account chip and crisp quick-action cards */
+.topbar-right{gap:18px}
+.topbar-profile{
+    display:flex;align-items:center;gap:11px;min-width:190px;max-width:280px;
+    padding:7px 15px 7px 7px;border:1px solid #dfeae2;border-radius:16px;
+    background:linear-gradient(135deg,#fff 0%,#fbfefb 100%);
+    box-shadow:0 5px 16px rgba(20,73,39,.055)
+}
+.topbar-profile .profile-avatar{
+    width:40px;height:40px;flex:0 0 40px;margin:0;border:2px solid #fff;border-radius:13px;
+    background:linear-gradient(145deg,#d9f99d 0%,#a7e5b6 100%);color:#14532d;
+    box-shadow:0 0 0 1px #d7eadb;font-size:15px
+}
+.topbar-profile .profile-copy{
+    display:flex;flex:1;flex-direction:column;justify-content:center;gap:4px;
+    min-width:0;margin:0;line-height:1.2
+}
+.topbar-profile .profile-copy strong{
+    display:block;overflow:hidden;color:#1d3b29;font-size:12px;font-weight:800;
+    line-height:1.25;text-overflow:ellipsis;white-space:nowrap
+}
+.topbar-profile .profile-copy .profile-role{
+    display:flex;align-items:center;gap:6px;margin:0;color:#738579;
+    font-size:10px;font-weight:600;line-height:1.2
+}
+.profile-role i{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#25a35a;box-shadow:0 0 0 3px #e7f6eb}
+.quick-grid{gap:13px}
+.quick-action{
+    position:relative;min-height:88px;gap:13px;padding:15px 16px;
+    border:1px solid #e3ece5;border-radius:17px;
+    box-shadow:0 3px 12px rgba(21,70,37,.025)
+}
+.quick-action-icon{
+    display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;
+    margin:0;border-radius:14px;font-size:initial;line-height:1;
+    transition:transform .2s ease,filter .2s ease
+}
+.quick-action .quick-action-icon{display:grid;margin:0;font-size:initial}
+.quick-action .quick-icon-green{color:#13743a}
+.quick-action .quick-icon-blue{color:#315fc0}
+.quick-action .quick-icon-amber{color:#a66b12}
+.quick-action .quick-icon-rose{color:#c04461}
+.quick-action-icon .dashboard-icon-svg{width:22px;height:22px;stroke-width:1.9}
+.quick-icon-green{background:#e5f6e9;color:#13743a}
+.quick-icon-blue{background:#e9f1ff;color:#315fc0}
+.quick-icon-amber{background:#fff3dc;color:#a66b12}
+.quick-icon-rose{background:#ffedf0;color:#c04461}
+.quick-action-copy{display:flex;flex:1;flex-direction:column;justify-content:center;gap:5px;min-width:0;margin:0}
+.quick-action .quick-action-copy strong{display:block;margin:0;color:#244331;font-size:12px;font-weight:800;line-height:1.3}
+.quick-action .quick-action-copy small{display:block;margin:0;color:#849389;font-size:10px;line-height:1.45}
+.quick-action-arrow{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;
+    margin:0;border-radius:9px;background:#f3f8f4;color:#6f8d78;font-size:15px;
+    opacity:.75;transform:translateX(-2px);transition:all .2s ease
+}
+.quick-action:hover{border-color:#b8d9c1;box-shadow:0 10px 23px rgba(15,80,38,.085);transform:translateY(-3px)}
+.quick-action:hover .quick-action-icon{transform:scale(1.07);filter:saturate(1.12)}
+.quick-action:hover .quick-action-arrow{background:#e5f5e9;color:#16713a;opacity:1;transform:translateX(1px)}
+.quick-action:focus-visible{outline:3px solid #a7dcb4;outline-offset:3px}
+@media(max-width:1180px){.topbar-profile{min-width:175px}}
+@media(max-width:620px){.topbar-right{gap:8px}.topbar-profile{min-width:0;padding:4px}.topbar-profile .profile-copy{display:none}.topbar-profile .profile-avatar{width:36px;height:36px;flex-basis:36px}.quick-action{min-height:80px;padding:12px;gap:9px}.quick-action-icon{width:37px;height:37px;flex-basis:37px}.quick-action-icon .dashboard-icon-svg{width:19px;height:19px}.quick-action-arrow{display:none}}
+
+/* Dashboard nasabah: lokasi drop-point dan panduan kunjungan */
+.member-location{margin-bottom:20px;overflow:hidden}
+.member-location-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr)}
+.member-location-copy{padding:25px 27px}
+.member-location-title{max-width:540px;font-size:21px;line-height:1.3}
+.member-location-copy>.page-description{max-width:570px;margin-top:8px}
+.member-location-address{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:14px;border:1px solid #e3eee6;border-radius:15px;background:#f8fbf8}
+.member-location-address-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#e5f5e9;color:#16713a}
+.member-location-address-icon svg,.member-location-actions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.member-location-address strong{display:block;margin:1px 0 5px;color:#244331;font-size:12px;font-weight:800}
+.member-location-address span:not(.member-location-address-icon){display:block;color:#718277;font-size:11px;line-height:1.6}
+.member-location-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;color:#7b8c80;font-size:10px}
+.member-location-meta>span{display:inline-flex;align-items:center;gap:7px}
+.member-location-meta i,.member-map-label span{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#28a45a;box-shadow:0 0 0 3px #e7f6eb}
+.member-location-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+.member-location-actions .btn svg{width:16px;height:16px}
+.member-location-map{position:relative;min-height:280px;overflow:hidden;background:#eaf3ec}
+.member-location-map iframe{display:block;width:100%;height:100%;min-height:280px;border:0;filter:saturate(.82)}
+.member-map-label{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #e5eee8;border-radius:999px;background:rgba(255,255,255,.96);color:#31543c;font-size:9px;font-weight:800;letter-spacing:.1em;box-shadow:0 5px 16px rgba(16,55,30,.1);pointer-events:none}
+.member-visit-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:17px 23px;border-top:1px solid #edf2ee;background:linear-gradient(180deg,#fff,#fbfdfb)}
+.member-visit-step{display:flex;align-items:flex-start;gap:11px;min-width:0}
+.member-step-number{display:grid;place-items:center;width:31px;height:31px;flex:0 0 31px;border-radius:10px;background:#edf8ef;color:#19723c;font:800 10px 'Plus Jakarta Sans',sans-serif}
+.member-visit-step strong{display:block;margin:1px 0 4px;color:#2d4937;font-size:11px;font-weight:800}
+.member-visit-step small{display:block;color:#87958b;font-size:10px;line-height:1.5}
+
+/* Topbar profile: avatar and text remain aligned in one compact card */
+.topbar-profile{min-width:0;max-width:270px;min-height:54px;gap:11px;padding:6px 14px 6px 7px;border-radius:16px;box-shadow:0 5px 16px rgba(20,73,39,.055)}
+.topbar-profile .profile-avatar{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;margin:0;padding:0;border:2px solid #fff;border-radius:12px;line-height:1;text-align:center;font-size:14px}
+.topbar-profile .profile-copy{display:flex;flex:1;flex-direction:column;justify-content:center;gap:4px;min-width:0;margin:0;line-height:1.2}
+.topbar-profile .profile-copy strong{display:block;max-width:175px;overflow:hidden;margin:0;color:#1d3b29;font-size:12px;font-weight:800;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.topbar-profile .profile-copy .profile-role{display:flex;align-items:center;gap:7px;margin:0;color:#738579;font-size:10px;font-weight:600;line-height:1.2}
+.topbar-profile .profile-copy .profile-role i{display:block;width:7px;height:7px;flex:0 0 7px;margin:0;border-radius:50%;background:#25a35a;box-shadow:0 0 0 3px #e7f6eb}
+@media(max-width:900px){.member-location-top{grid-template-columns:1fr}.member-location-map,.member-location-map iframe{min-height:230px}}
+@media(max-width:620px){.member-location-copy{padding:19px}.member-location-title{font-size:18px}.member-location-actions{align-items:stretch}.member-location-actions .btn{flex:1}.member-location-meta{align-items:flex-start;flex-direction:column;gap:8px}.member-visit-guide{grid-template-columns:1fr;gap:13px;padding:17px 19px}.member-location-map,.member-location-map iframe{min-height:210px}.topbar-profile{min-width:0;max-width:none;padding:4px;border-radius:14px}.topbar-profile .profile-copy{display:none}.topbar-profile .profile-avatar{width:36px;height:36px;flex-basis:36px}}
+
+/* Password visibility controls */
+.password-field{position:relative;display:block;width:100%}
+.password-field>input{padding-right:48px!important}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:9px;background:transparent;color:#789083;cursor:pointer;transition:background .18s,color .18s}
+.password-toggle:hover{background:#eaf4ec;color:#17683a}
+.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.admin-password-field .control{padding-right:48px}
+.auth-textarea{width:100%;min-height:86px;padding:12px 13px;border:1px solid #dfe9e2;border-radius:12px;background:#fbfdfb;color:#244331;font:inherit;font-size:12px;line-height:1.55;resize:vertical;outline:none}
+.auth-textarea:focus{border-color:#69ad7d;box-shadow:0 0 0 4px #e8f6eb}
+
+/* Online registration and admin approval */
+.register-grid{min-height:700px}
+.register-panel{padding-top:30px;padding-bottom:30px}
+.register-panel .auth-form{gap:12px}
+.register-panel .auth-form label{gap:6px}
+.registration-warning{display:grid;gap:5px;padding:12px 13px;border:1px solid #f3dfb0;border-radius:12px;background:#fff9e9;color:#806022;font-size:10px;line-height:1.55}
+.registration-warning strong{font-size:11px;color:#77500c}
+.registration-admin-alert{display:flex;align-items:flex-start;gap:12px;margin:0 0 17px;padding:15px 17px;border:1px solid #f0dfb5;border-radius:15px;background:#fff9eb;color:#795c20}
+.registration-admin-alert-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#fff0c9;font-size:17px}
+.registration-admin-alert div{display:grid;gap:4px}
+.registration-admin-alert strong{font-size:12px;color:#684a0e}
+.registration-admin-alert span{font-size:10px;line-height:1.55}
+.member-admin-stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}
+.member-row-actions{flex-wrap:wrap;gap:6px}
+
+/* Permanent e-wallet reward and its modal form */
+.ewallet-reward-card{position:relative;overflow:hidden;border:1px solid #cfe9d7;background:linear-gradient(150deg,#f3fff5 0%,#fff 66%);box-shadow:0 12px 28px rgba(20,100,49,.07)}
+.ewallet-reward-card:after{position:absolute;right:-34px;top:64px;width:125px;height:125px;border:1px solid #d9efdf;border-radius:50%;box-shadow:0 0 0 18px #eaf7ed80,0 0 0 38px #eaf7ed55;content:'';pointer-events:none}
+.ewallet-card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.ewallet-card-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#e0f5e6;color:#168044;font-size:23px;font-weight:800}
+.ewallet-brand-strip{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0 8px;max-width:245px}
+.ewallet-brand-strip img{display:block;width:100%;height:34px;object-fit:contain}
+.ewallet-card-foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:8px;margin:8px 0 15px;color:#6f8b77;font-size:9px;font-weight:700}
+.ewallet-open-button{position:relative;z-index:1;width:100%;min-height:39px}
+.wallet-modal{width:min(540px,calc(100vw - 28px));max-width:540px;max-height:calc(100dvh - 28px);padding:0;border:0;border-radius:23px;background:transparent;overflow:visible;box-shadow:0 28px 90px rgba(12,44,25,.24)}
+.wallet-modal::backdrop{background:rgba(10,28,18,.58);backdrop-filter:blur(4px)}
+.wallet-modal-panel{max-height:calc(100dvh - 28px);overflow-y:auto;padding:25px;border:1px solid #e1ece4;border-radius:23px;background:#fff}
+.wallet-modal-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:21px}
+.wallet-modal-heading .eyebrow{margin:0 0 5px}
+.wallet-modal-heading h2{margin:0;color:#173d28;font-size:22px;letter-spacing:-.03em}
+.wallet-modal-heading p:last-child{margin:6px 0 0;color:#849188;font-size:11px;line-height:1.55}
+.wallet-modal-close{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border:1px solid #e4ece6;border-radius:11px;background:#f8fbf8;color:#607569;font-size:22px;line-height:1;cursor:pointer}
+.wallet-modal-close:hover{background:#eaf5ec;color:#145b32}
+.wallet-form{display:grid;gap:15px}
+.wallet-form-field{display:grid;gap:7px}
+.wallet-form-field>label{color:#35523f;font-size:11px;font-weight:800}
+.wallet-provider-control{display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:10px}
+.wallet-provider-preview{display:flex;align-items:center;justify-content:center;gap:7px;min-height:45px;padding:5px 8px;border:1px solid #e3ece5;border-radius:12px;background:#f8fbf8;color:#54705c;font-size:10px;font-weight:800}
+.wallet-provider-preview img{display:block;width:78px;height:34px;object-fit:contain}
+.wallet-conversion-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;border:1px solid #dceee0;border-radius:15px;background:#f5fbf6}
+.wallet-conversion-summary>div{display:grid;gap:5px}
+.wallet-conversion-summary span{color:#789080;font-size:9px;font-weight:700}
+.wallet-conversion-summary strong{color:#244a31;font-size:13px}
+.wallet-conversion-summary .wallet-conversion-total{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #dceee0}
+.wallet-conversion-summary .wallet-conversion-total strong{color:#138044;font-size:19px}
+.wallet-insufficient{padding:10px 12px;border:1px solid #f2d5c9;border-radius:11px;background:#fff4f0;color:#a0442c;font-size:10px;line-height:1.5}
+.wallet-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:2px}
+.wallet-modal-actions .btn{min-height:42px}
+.wallet-processing-note{margin:0;color:#87938b;font-size:9px;line-height:1.6}
+.wallet-transaction-amount{color:#137b43;font-size:10px;font-weight:800}
+.system-reward-notice{display:flex;align-items:center;gap:12px;margin:0 0 17px;padding:14px 16px;border:1px solid #d4ead9;border-radius:15px;background:#f4fbf5}
+.system-reward-lock{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:#e0f3e4;color:#18713c;font-size:19px}
+.system-reward-notice>div{display:grid;flex:1;gap:4px}
+.system-reward-notice strong{color:#214b30;font-size:11px}
+.system-reward-notice span:not(.system-reward-lock){color:#718579;font-size:10px;line-height:1.5}
+
+@media(max-width:760px){.member-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.system-reward-notice{align-items:flex-start;flex-wrap:wrap}.system-reward-notice>.badge{margin-left:48px}}
+@media(max-width:620px){.register-grid{min-height:0}.register-panel{padding:25px 21px}.wallet-modal-panel{padding:20px 17px}.wallet-provider-control{grid-template-columns:minmax(0,1fr) 112px}.wallet-provider-preview img{width:65px}.wallet-modal-actions{flex-direction:column-reverse}.wallet-modal-actions .btn{width:100%}.member-admin-stats{grid-template-columns:1fr 1fr}.member-row-actions{justify-content:flex-start!important}.registration-admin-alert{padding:12px}.ewallet-brand-strip{max-width:100%}}
+
+/* Deposit history: title first, filters grouped directly below it. */
+.deposit-history-surface{overflow:hidden}
+.deposit-history-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 22px 13px}
+.deposit-history-header .surface-title{font-size:16px;line-height:1.35}
+.deposit-history-header .surface-subtitle{margin-top:6px;font-size:11px;line-height:1.5}
+.deposit-filter-form{display:grid;grid-template-columns:minmax(240px,1.45fr) minmax(145px,.78fr) minmax(145px,.78fr) auto;align-items:end;gap:12px;padding:0 22px 20px;border-bottom:1px solid #edf2ee}
+.deposit-filter-field{display:grid;gap:7px;min-width:0}
+.deposit-filter-field .field-label{color:#385342;font-size:10px;font-weight:800}
+.deposit-filter-field .control{min-height:43px;background:#fbfdfb;font-size:11px}
+.deposit-search-control{position:relative;display:block;min-width:0}
+.deposit-search-control>svg{position:absolute;top:50%;left:14px;width:17px;height:17px;transform:translateY(-50%);fill:none;stroke:#8a9b90;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.deposit-search-control .control{padding-left:40px}
+.deposit-filter-actions{display:flex;align-items:center;gap:8px}
+.deposit-filter-actions .btn{min-height:43px;white-space:nowrap}
+.deposit-filter-form-simple{grid-template-columns:minmax(240px,440px);padding-top:4px}
+
+/* E-wallet provider selector: custom chevron sits slightly inward from the edge. */
+.wallet-provider-select-wrap{position:relative;min-width:0}
+.wallet-provider-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;width:100%;padding-right:48px;background-image:none!important;cursor:pointer}
+.wallet-provider-select::-ms-expand{display:none}
+.wallet-provider-chevron{position:absolute;top:50%;right:18px;width:17px;height:17px;transform:translateY(-50%);fill:none;stroke:#82948a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.wallet-provider-preview{min-width:0}
+.wallet-provider-preview img{max-width:100%;height:30px;object-fit:contain}
+.ewallet-brand-strip img{padding:5px 8px;border:1px solid #edf2ee;border-radius:9px;background:#fff}
+
+@media(max-width:980px){
+    .deposit-filter-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .deposit-filter-keyword{grid-column:1/-1}
+    .deposit-filter-actions{grid-column:1/-1}
+}
+@media(max-width:620px){
+    .deposit-history-header{padding:18px 17px 12px}
+    .deposit-filter-form{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 17px 17px}
+    .deposit-filter-keyword,.deposit-filter-actions{grid-column:auto}
+    .deposit-filter-actions .btn{flex:1}
+    .deposit-filter-form-simple{grid-template-columns:minmax(0,1fr)}
+    .wallet-provider-control{grid-template-columns:minmax(0,1fr) 112px}
+    .wallet-provider-chevron{right:16px}
+}
+
+
+/* Clear, prominent online registration action on the login screen. */
+.auth-register-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding:14px 15px;border:1px solid #cfe8d5;border-radius:15px;background:linear-gradient(135deg,#f3fbf4 0%,#edf8f0 100%)}
+.auth-register-copy{display:flex;align-items:center;gap:11px;min-width:0}
+.auth-register-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#dff2e3;color:#14733b;font-size:19px}
+.auth-register-copy>div{display:grid;gap:4px;min-width:0}
+.auth-register-copy strong{color:#214b30;font-size:12px;line-height:1.35}
+.auth-register-copy p{margin:0;color:#6d8274;font-size:10px;line-height:1.45}
+.auth-register-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:39px;padding:0 14px;border-radius:10px;background:#14733b;color:#fff;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.auth-register-link:hover{background:#0f5f30;transform:translateY(-1px)}
+.auth-register-link:focus-visible{outline:3px solid #9bd7aa;outline-offset:3px}
+@media(max-width:620px){.auth-register-cta{align-items:stretch;flex-direction:column}.auth-register-link{width:100%}}
+
+/* Katalog hadiah: samakan posisi footer dan tombol pada semua kartu */
+.reward-grid{grid-auto-rows:minmax(430px,auto);align-items:stretch}
+.reward-card{display:flex;flex-direction:column;height:100%;min-height:430px}
+.reward-card>h3{min-height:18px}
+.reward-card>p{min-height:50px}
+.reward-card>.reward-form{margin-top:auto;padding-top:14px;align-items:center}
+.ewallet-reward-card>.ewallet-open-button{margin-top:auto}
+@media(max-width:620px){
+    .reward-grid{grid-auto-rows:auto}
+    .reward-card{min-height:390px}
+    .reward-card>p{min-height:0}
+}
+
+/* Katalog hadiah: e-wallet dipisahkan dari grid hadiah fisik agar kartu reguler lebih ringkas. */
+.ewallet-reward-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+    margin-bottom:24px;
+}
+.ewallet-feature-card{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(240px,.95fr) minmax(170px,.62fr);
+    align-items:center;
+    gap:22px;
+    height:auto;
+    min-height:0;
+    padding:20px 24px;
+}
+.ewallet-feature-intro,
+.ewallet-feature-options,
+.ewallet-feature-action{position:relative;z-index:1;min-width:0}
+.ewallet-feature-card .ewallet-card-top{justify-content:flex-start;gap:10px;margin:0 0 9px}
+.ewallet-feature-card h3{margin:0 0 7px;color:#193b27;font-size:16px}
+.ewallet-feature-card p{min-height:0;max-width:520px;margin:0;color:#839087;font-size:11px;line-height:1.6}
+.ewallet-feature-card .ewallet-brand-strip{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:7px;
+    width:100%;
+    max-width:none;
+    margin:0 0 11px;
+}
+.ewallet-feature-card .ewallet-brand-strip img{height:35px;min-width:0;padding:5px 7px}
+.ewallet-feature-card .reward-points{font-size:19px;white-space:nowrap}
+.ewallet-feature-card .ewallet-card-foot{margin:6px 0 0;font-size:9px}
+.ewallet-feature-action{display:flex;align-items:center;justify-content:flex-end}
+.ewallet-feature-action .ewallet-open-button{width:100%;max-width:205px;min-height:42px;white-space:normal}
+.reward-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 13px}
+.reward-section-heading .eyebrow{margin-bottom:5px}
+.reward-section-heading h3{margin:0;color:#193b27;font-size:15px;font-weight:800}
+.reward-section-heading p:last-child{margin:5px 0 0;color:#839087;font-size:10px;line-height:1.5}
+.physical-reward-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-auto-rows:minmax(295px,auto);
+    align-items:stretch;
+    gap:13px;
+}
+.physical-reward-grid .reward-card{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    min-height:295px;
+    padding:17px;
+}
+.physical-reward-grid .reward-card>h3{min-height:18px}
+.physical-reward-grid .reward-card>p{min-height:42px;margin:7px 0 11px}
+.physical-reward-grid .reward-card .reward-form{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:auto;
+    padding-top:12px;
+}
+.physical-reward-grid .reward-card .reward-form .field-hint{flex-basis:100%;margin-left:2px}
+@media(max-width:980px){
+    .ewallet-feature-card{grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);gap:16px}
+    .ewallet-feature-action{grid-column:1/-1;justify-content:flex-end}
+    .physical-reward-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(295px,auto)}
+}
+@media(max-width:620px){
+    .ewallet-feature-card{grid-template-columns:minmax(0,1fr);gap:15px;padding:18px}
+    .ewallet-feature-card .ewallet-brand-strip{grid-template-columns:repeat(2,minmax(0,1fr));max-width:250px}
+    .ewallet-feature-action{grid-column:auto}
+    .ewallet-feature-action .ewallet-open-button{max-width:none}
+    .reward-section-heading{align-items:flex-start;flex-direction:column}
+    .physical-reward-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+    .physical-reward-grid .reward-card{min-height:0;height:auto}
+    .physical-reward-grid .reward-card>p{min-height:0}
+}

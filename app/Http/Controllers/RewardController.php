@@ -9,11 +9,12 @@ class RewardController extends Controller
 {
     public function index()
     {
-        $rewards = Reward::latest()->paginate(10);
-        $totalRewards = Reward::count();
-        $activeRewards = Reward::where('is_active', true)->count();
-        $inactiveRewards = Reward::where('is_active', false)->count();
-        $totalStock = Reward::sum('stock');
+        $regularRewards = Reward::where('is_system', false);
+        $rewards = (clone $regularRewards)->latest()->paginate(10);
+        $totalRewards = (clone $regularRewards)->count();
+        $activeRewards = (clone $regularRewards)->where('is_active', true)->count();
+        $inactiveRewards = (clone $regularRewards)->where('is_active', false)->count();
+        $totalStock = (clone $regularRewards)->sum('stock');
 
         return view('rewards.index', compact(
             'rewards',
@@ -38,11 +39,15 @@ class RewardController extends Controller
 
     public function edit(Reward $reward)
     {
+        abort_if($reward->is_system, 404);
+
         return view('rewards.form', compact('reward'));
     }
 
     public function update(Request $request, Reward $reward)
     {
+        abort_if($reward->is_system, 404);
+
         $reward->update($this->validated($request));
 
         return to_route('rewards.index')->with('success', 'Hadiah berhasil diperbarui.');
@@ -50,6 +55,8 @@ class RewardController extends Controller
 
     public function destroy(Reward $reward)
     {
+        abort_if($reward->is_system, 404);
+
         if ($reward->redemptions()->exists()) {
             return back()->withErrors([
                 'delete' => 'Hadiah sudah memiliki riwayat penukaran dan tidak dapat dihapus.',

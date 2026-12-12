@@ -13,16 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-
-        // Konfigurasi HTTPS untuk Railway
+        // Railway terminates HTTPS at its proxy. Trust forwarded headers so
+        // Laravel correctly detects the original HTTPS request.
         $middleware->trustProxies(at: '*');
 
-        // Middleware aplikasi
         $middleware->alias([
             'admin' => AdminMiddleware::class,
             'active' => EnsureUserIsActive::class,
         ]);
-
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -66,6 +66,13 @@
                 <div class="quick-action-copy"><strong>Data nasabah</strong><small>{{ ($pendingMemberCount ?? 0) > 0 ? number_format($pendingMemberCount, 0, ",", ".") . ' pendaftaran menunggu persetujuan' : 'Kelola akun anggota' }}</small></div>
                 <div class="quick-action-arrow" aria-hidden="true">→</div>
             </a>
+            <a href="{{ route('members.create') }}" class="quick-action">
+                <div class="quick-action-icon quick-icon-green" aria-hidden="true">
+                    <svg class="dashboard-icon-svg" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2.5 21v-2a6.5 6.5 0 0 1 13 0v2M19 8v8M15 12h8"/></svg>
+                </div>
+                <div class="quick-action-copy"><strong>Daftarkan nasabah di kantor</strong><small>Input data calon nasabah yang datang langsung</small></div>
+                <div class="quick-action-arrow" aria-hidden="true">→</div>
+            </a>
             <a href="{{ route('waste-categories.index') }}" class="quick-action">
                 <div class="quick-action-icon quick-icon-amber" aria-hidden="true">
                     <svg class="dashboard-icon-svg" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>

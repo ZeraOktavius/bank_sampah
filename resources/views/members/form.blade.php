@@ -5,7 +5,7 @@
     <div>
         <p class="eyebrow">Manajemen anggota</p>
         <h1 class="page-title">{{ $member->exists ? 'Perbarui data nasabah' : 'Tambah nasabah baru' }}</h1>
-        <p class="page-description">{{ $member->exists ? 'Perbarui informasi profil nasabah. Kosongkan password jika tidak ingin mengubahnya.' : 'Buat akun nasabah agar dapat mengakses dashboard dan mengumpulkan poin.' }}</p>
+        <p class="page-description">{{ $member->exists ? 'Perbarui informasi profil nasabah. Kosongkan password jika tidak ingin mengubahnya.' : 'Formulir ini digunakan petugas/admin untuk mendaftarkan calon nasabah yang datang langsung ke kantor. Setelah data diperiksa dan disimpan, akun langsung aktif.' }}</p>
     </div>
     <div class="page-actions"><a href="{{ route('members.index') }}" class="btn btn-secondary">← Kembali</a></div>
 </div>
@@ -13,8 +13,14 @@
 <section class="surface form-card">
     <div class="form-intro">
         <span class="form-intro-icon" aria-hidden="true">♙</span>
-        <span><h2>Informasi nasabah</h2><p>Kolom bertanda * wajib diisi.</p></span>
+        <span><h2>Informasi nasabah</h2><p>Untuk pendaftaran langsung di kantor. Kolom bertanda * wajib diisi.</p></span>
     </div>
+    @unless($member->exists)
+        <div class="registration-admin-alert" style="margin-bottom:16px">
+            <span class="registration-admin-alert-icon">ℹ</span>
+            <div><strong>Pendaftaran langsung di kantor</strong><span>Pastikan data calon nasabah sudah diperiksa sebelum menyimpan. Setelah berhasil disimpan, akun otomatis berstatus disetujui dan aktif sehingga nasabah dapat langsung login menggunakan email dan password awal.</span></div>
+        </div>
+    @endunless
     <form method="POST" action="{{ $member->exists ? route('members.update', $member) : route('members.store') }}">
         @csrf
         @if($member->exists) @method('PUT') @endif

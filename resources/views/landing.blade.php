@@ -1170,30 +1170,27 @@
         </button>
 
         <div class="guide-box">
-
-            <strong>Bagaimana cara bergabung?</strong>
-
-            <p style="font-size:13px; margin-top:10px">
-
-                Datang ke Bank Sampah Digital di Sumbersari,
-                Jember, untuk menghubungi petugas dan melakukan
-                pendaftaran akun nasabah.
-
-                Setelah akun aktif, kamu dapat masuk menggunakan
-                email dan password atau akun Google yang terdaftar.
-
-            </p>
-
+            <strong>Ada dua cara untuk bergabung</strong>
+            <div style="display:grid;gap:12px;margin-top:12px">
+                <div>
+                    <strong style="display:block;font-size:13px">1. Daftar secara online</strong>
+                    <p style="font-size:13px;margin:4px 0 0">Isi formulir pendaftaran melalui website tanpa harus datang ke kantor. Pendaftaran akan diperiksa admin sebelum akun dapat digunakan.</p>
+                    <a href="{{ route('register') }}" class="btn btn-primary full-width" style="margin-top:10px">
+                        <i data-lucide="user-plus" width="18"></i>
+                        Daftar Online Sekarang
+                    </a>
+                </div>
+                <div style="border-top:1px solid rgba(20,60,40,.14);padding-top:12px">
+                    <strong style="display:block;font-size:13px">2. Daftar langsung di kantor</strong>
+                    <p style="font-size:13px;margin:4px 0 0">Datang ke kantor Bank Sampah Digital. Petugas akan membantu memasukkan data pendaftaran melalui sistem. Akun dibuat aktif setelah data diperiksa dan disimpan oleh admin.</p>
+                    <a href="#lokasi" onclick="closeModal('joinModal')" class="btn btn-outline full-width" style="margin-top:10px">
+                        <i data-lucide="map-pin" width="18"></i>
+                        Lihat Lokasi Bank Sampah
+                    </a>
+                </div>
+            </div>
+            <p style="font-size:12px;margin-top:12px"><strong>Catatan:</strong> Pendaftaran online berstatus menunggu persetujuan. Untuk pendaftaran di kantor, pemeriksaan dilakukan petugas/admin saat menginput data.</p>
         </div>
-
-        <a href="#lokasi"
-           onclick="closeModal('joinModal')"
-           class="btn btn-primary full-width">
-
-            <i data-lucide="map-pin" width="18"></i>
-            Lihat Lokasi Bank Sampah
-
-        </a>
 
         <a href="{{ $portalUrl }}"
            class="btn btn-outline full-width"
@@ -2375,6 +2372,8 @@
     <!-- PREMIUM ANIMATION V4 -->
 
     <script src="{{ asset('js/landing.js') }}"></script>
+
+@include('partials.cookie-consent')
 
 </body>
 

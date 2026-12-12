@@ -142,6 +142,7 @@
         <footer class="guest-footer">© {{ date('Y') }} Bank Sampah Digital · Bersama menjaga bumi.</footer>
     </div>
 @endif
+@include('partials.cookie-consent')
 @stack('scripts')
 </body>
 </html>

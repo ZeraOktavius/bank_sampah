@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Support\IndonesianPhoneNumber;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -30,22 +31,35 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        $request->merge([
+            'email' => strtolower(trim((string) $request->input('email'))),
+            'phone' => IndonesianPhoneNumber::normalize($request->input('phone')),
+        ]);
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'unique:users,email'],
-            'phone' => ['nullable', 'string', 'max:20'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'phone' => ['nullable', 'string', 'max:20', 'regex:/^08[0-9]{7,11}$/', 'unique:users,phone'],
             'address' => ['nullable', 'string', 'max:1000'],
             'password' => ['required', 'string', 'min:8'],
+        ], [
+            'email.unique' => 'Email ini sudah digunakan oleh akun lain.',
+            'phone.regex' => 'Masukkan nomor HP Indonesia yang valid, misalnya 081234567890.',
+            'phone.unique' => 'Nomor HP ini sudah digunakan oleh akun lain.',
         ]);
 
         $data['password'] = Hash::make($data['password']);
         $data['role'] = 'nasabah';
+        $data['points_balance'] = 0;
+        // Pendaftaran melalui formulir admin dilakukan secara langsung di kantor.
+        // Pemeriksaan data dilakukan petugas sebelum formulir disimpan, sehingga akun
+        // langsung berstatus disetujui dan aktif setelah berhasil dibuat.
         $data['is_active'] = true;
         $data['registration_status'] = 'approved';
 
         User::create($data);
 
-        return to_route('members.index')->with('success', 'Nasabah berhasil ditambahkan. Akun sudah aktif.');
+        return to_route('members.index')->with('success', 'Nasabah berhasil didaftarkan. Akun langsung aktif dan dapat digunakan untuk login.');
     }
 
     public function edit(User $member)
@@ -59,12 +73,27 @@ class UserController extends Controller
     {
         abort_unless($member->role === 'nasabah', 404);
 
+        $request->merge([
+            'email' => strtolower(trim((string) $request->input('email'))),
+            'phone' => IndonesianPhoneNumber::normalize($request->input('phone')),
+        ]);
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($member->id)],
-            'phone' => ['nullable', 'string', 'max:20'],
+            'phone' => [
+                'nullable',
+                'string',
+                'max:20',
+                'regex:/^08[0-9]{7,11}$/',
+                Rule::unique('users', 'phone')->ignore($member->id),
+            ],
             'address' => ['nullable', 'string', 'max:1000'],
             'password' => ['nullable', 'string', 'min:8'],
+        ], [
+            'email.unique' => 'Email ini sudah digunakan oleh akun lain.',
+            'phone.regex' => 'Masukkan nomor HP Indonesia yang valid, misalnya 081234567890.',
+            'phone.unique' => 'Nomor HP ini sudah digunakan oleh akun lain.',
         ]);
 
         if (empty($data['password'])) {

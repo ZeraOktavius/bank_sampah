@@ -13,10 +13,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+
+        // Konfigurasi HTTPS untuk Railway
+        $middleware->trustProxies(at: '*');
+
+        // Middleware aplikasi
         $middleware->alias([
             'admin' => AdminMiddleware::class,
             'active' => EnsureUserIsActive::class,
         ]);
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
